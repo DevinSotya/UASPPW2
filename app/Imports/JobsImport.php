@@ -3,16 +3,19 @@
 namespace App\Imports;
 
 use App\Models\JobVacancy;
-use Maatwebsite\Excel\Concerns\ToModel;
+use Maatwebsite \ Excel \ Concerns \ FromCollection ;
+use Maatwebsite \ Excel \ Concerns \ WithHeadings ;
+use Maatwebsite \ Excel \ Concerns \ WithMapping ;
 
-class JobsImport implements ToModel
+
+class JobsImport implements FromCollection , WithHeadings , WithMapping
 {
     /**
     * @param array $row
     *
     * @return \Illuminate\Database\Eloquent\Model|null
     */
-    public function model(array $row)
+    public function headings(array $row)
     {
         return new JobVacancy([
             'title' => $row[0],
